@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayushi Shrivastava — Project Manager Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap');
+:root{--indigo:#4F46E5;--indigo-light:#818CF8;--teal:#0D9488;--teal-light:#5EEAD4;--bg:#080B14;--bg2:#0E1220;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.08);--text:#F0F4FF;--muted:#8892A4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(8,11,20,0.85);backdrop-filter:blur(24px);border-bottom:0.5px solid var(--glass-border);transition:all 0.3s}
+nav.scrolled{padding:0.7rem 3rem;background:rgba(8,11,20,0.97)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;background:linear-gradient(135deg,#818CF8,#5EEAD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-links{display:flex;gap:0.25rem}
+.nav-links a{color:var(--muted);font-size:0.78rem;letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;padding:0.45rem 0.9rem;border-radius:100px;border:0.5px solid transparent;transition:all 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--text);border-color:var(--glass-border);background:var(--glass)}
+.nav-cta{padding:0.45rem 1.1rem;border-radius:100px;background:linear-gradient(135deg,var(--indigo),var(--teal));color:#fff;font-size:0.75rem;font-weight:500;text-decoration:none;letter-spacing:0.05em;border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 20px rgba(79,70,229,0.3)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(79,70,229,0.5)}
+
+/* HERO */
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem}
+.hero-eyebrow{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-light);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.3s forwards;display:flex;align-items:center;gap:0.6rem;justify-content:center}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--teal-light);animation:pulseDot 2s ease-in-out infinite}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);line-height:1;background:linear-gradient(135deg,#F0F4FF 30%,#818CF8 70%,#5EEAD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem;opacity:0;animation:fadeUp 0.8s 0.5s forwards}
+.hero-title{font-size:clamp(1rem,2.5vw,1.35rem);color:var(--muted);font-weight:300;letter-spacing:0.06em;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.7s forwards}
+.hero-tags{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-bottom:3rem;opacity:0;animation:fadeUp 0.8s 0.9s forwards}
+.hero-tag{font-size:0.72rem;padding:0.38rem 0.9rem;border-radius:100px;border:0.5px solid var(--glass-border);background:var(--glass);color:var(--muted);backdrop-filter:blur(10px);transition:all 0.25s;cursor:pointer}
+.hero-tag:hover{border-color:var(--indigo-light);color:var(--indigo-light);background:rgba(79,70,229,0.12);transform:translateY(-3px) scale(1.05)}
+.hero-cta{display:flex;gap:1rem;opacity:0;animation:fadeUp 0.8s 1.1s forwards;flex-wrap:wrap;justify-content:center}
+.btn-primary{padding:0.8rem 2rem;border-radius:100px;background:linear-gradient(135deg,var(--indigo),var(--teal));color:#fff;font-size:0.85rem;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 30px rgba(79,70,229,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(79,70,229,0.6)}
+.btn-ghost{padding:0.8rem 2rem;border-radius:100px;border:0.5px solid var(--glass-border);color:var(--muted);font-size:0.85rem;font-weight:500;text-decoration:none;transition:all 0.2s;backdrop-filter:blur(10px);background:var(--glass)}
+.btn-ghost:hover{border-color:var(--indigo-light);color:var(--text);transform:translateY(-2px)}
+
+/* HERO STATS CARD */
+.hero-card{margin-top:4rem;position:relative;width:min(460px,90vw);opacity:0;animation:fadeUp 0.8s 1.3s forwards;perspective:1000px}
+.hero-card-inner{background:linear-gradient(135deg,rgba(79,70,229,0.12),rgba(13,148,136,0.08));border:0.5px solid var(--glass-border);border-radius:20px;padding:1.75rem;backdrop-filter:blur(20px);transition:transform 0.15s ease-out;position:relative;overflow:hidden;transform-style:preserve-3d}
+.hero-card-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(129,140,248,0.06),transparent 60%);pointer-events:none}
+.card-stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.card-stat{text-align:center;padding:0.5rem}
+.card-stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,#818CF8,#5EEAD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card-stat-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.2rem;line-height:1.4}
+
+/* SECTIONS */
+section{position:relative;z-index:1}
+.section-wrap{max-width:1100px;margin:0 auto;padding:7rem 2rem}
+.section-eyebrow{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-light);margin-bottom:0.7rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;line-height:1.15}
+.section-title span{background:linear-gradient(135deg,#818CF8,#5EEAD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:700px){.skills-layout{grid-template-columns:1fr}}
+.orbit-wrap{position:relative;width:300px;height:300px;margin:0 auto;cursor:pointer}
+.orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--teal));display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;text-align:center;box-shadow:0 0 40px rgba(79,70,229,0.6);z-index:5;transition:transform 0.3s,box-shadow 0.3s}
+.orbit-center:hover{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 60px rgba(79,70,229,0.9)}
+.orbit-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:0.5px solid var(--glass-border);transform:translate(-50%,-50%)}
+.orbit-ring-1{width:160px;height:160px;animation:spin 8s linear infinite}
+.orbit-ring-2{width:240px;height:240px;animation:spin 14s linear infinite reverse}
+.orbit-ring-3{width:300px;height:300px;animation:spin 20s linear infinite}
+.orbit-dot{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--bg2);border:0.5px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:0.58rem;font-weight:500;color:var(--muted);text-align:center;transform:translate(-50%,-50%);transition:all 0.25s;cursor:pointer}
+.orbit-dot:hover{background:rgba(79,70,229,0.25);color:#fff;border-color:var(--indigo-light);transform:translate(-50%,-50%) scale(1.35);z-index:10;box-shadow:0 0 20px rgba(79,70,229,0.5)}
+
+/* SKILL TOOLTIP */
+.skill-tooltip{position:fixed;z-index:500;pointer-events:none;background:rgba(14,18,32,0.96);border:0.5px solid var(--indigo-light);border-radius:12px;padding:0.7rem 1rem;font-size:0.75rem;color:var(--text);backdrop-filter:blur(20px);opacity:0;transition:opacity 0.2s;max-width:200px;line-height:1.5;box-shadow:0 8px 30px rgba(79,70,229,0.3)}
+
+.skills-list{display:flex;flex-direction:column;gap:1.1rem}
+.skill-bar-item{cursor:pointer;padding:0.6rem;border-radius:10px;border:0.5px solid transparent;transition:all 0.2s}
+.skill-bar-item:hover{background:var(--glass);border-color:var(--glass-border)}
+.skill-bar-top{display:flex;justify-content:space-between;margin-bottom:0.45rem;font-size:0.8rem}
+.skill-bar-name{color:var(--text)}
+.skill-bar-pct{color:var(--muted)}
+.skill-bar-track{height:4px;background:var(--glass-border);border-radius:100px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--indigo),var(--teal));width:0;transition:width 1.3s cubic-bezier(0.4,0,0.2,1)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:2.5rem}
+.project-card{background:var(--glass);border:0.5px solid var(--glass-border);border-radius:20px;padding:2rem;backdrop-filter:blur(20px);transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden;transform-style:preserve-3d}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,70,229,0.07) 0%,transparent 60%);opacity:0;transition:opacity 0.3s;pointer-events:none}
+.project-card:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 28px 60px rgba(79,70,229,0.25);border-color:rgba(129,140,248,0.3)}
+.project-card:hover::before{opacity:1}
+.project-card-click-hint{position:absolute;top:1rem;right:1rem;font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;opacity:0;transition:opacity 0.3s}
+.project-card:hover .project-card-click-hint{opacity:1}
+.project-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem;box-shadow:0 8px 20px rgba(79,70,229,0.35);transition:transform 0.3s}
+.project-card:hover .project-icon{transform:scale(1.1) rotate(5deg)}
+.project-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal-light);margin-bottom:0.45rem}
+.project-title{font-size:1rem;font-weight:500;margin-bottom:0.7rem;line-height:1.3}
+.project-desc{font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.project-tag{font-size:0.65rem;padding:0.22rem 0.65rem;border-radius:100px;border:0.5px solid var(--glass-border);color:var(--muted);transition:all 0.2s}
+.project-tag:hover{border-color:var(--indigo-light);color:var(--indigo-light)}
+.project-result{margin-top:0.9rem;padding:0.65rem 0.9rem;border-radius:10px;background:rgba(13,148,136,0.09);border:0.5px solid rgba(94,234,212,0.15);font-size:0.72rem;color:var(--teal-light)}
+
+/* PROJECT MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#0E1220;border:0.5px solid rgba(129,140,248,0.3);border-radius:24px;padding:2.5rem;max-width:560px;width:100%;position:relative;transform:translateY(30px) scale(0.96);transition:all 0.35s cubic-bezier(0.4,0,0.2,1);max-height:90vh;overflow-y:auto}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;width:32px;height:32px;border-radius:50%;background:var(--glass);border:0.5px solid var(--glass-border);color:var(--muted);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{background:rgba(229,70,70,0.1);border-color:rgba(229,70,70,0.3);color:#f87171}
+.modal-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--indigo),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.25rem;box-shadow:0 8px 25px rgba(79,70,229,0.4)}
+.modal-date{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--teal-light);margin-bottom:0.4rem}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1rem}
+.modal-body{font-size:0.82rem;color:var(--muted);line-height:1.8;margin-bottom:1.25rem}
+.modal-result{padding:0.9rem;border-radius:12px;background:rgba(13,148,136,0.1);border:0.5px solid rgba(94,234,212,0.2);font-size:0.78rem;color:var(--teal-light);margin-bottom:1.25rem}
+.modal-tools{display:flex;flex-wrap:wrap;gap:0.4rem}
+.modal-tool{font-size:0.7rem;padding:0.3rem 0.8rem;border-radius:100px;border:0.5px solid rgba(129,140,248,0.3);color:var(--indigo-light);background:rgba(79,70,229,0.08)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0.5px;background:linear-gradient(to bottom,var(--indigo),var(--teal),transparent)}
+.timeline-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-20px);transition:opacity 0.6s, transform 0.6s}
+.timeline-item.visible{opacity:1;transform:translateX(0)}
+.timeline-dot{position:absolute;left:-2.4rem;top:0.15rem;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--teal));box-shadow:0 0 14px rgba(79,70,229,0.7);cursor:pointer;transition:transform 0.2s}
+.timeline-dot:hover{transform:scale(1.4)}
+.timeline-date{font-size:0.65rem;color:var(--teal-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem}
+.timeline-title{font-size:0.95rem;font-weight:500;margin-bottom:0.4rem;cursor:pointer;transition:color 0.2s}
+.timeline-title:hover{color:var(--indigo-light)}
+.timeline-body{font-size:0.78rem;color:var(--muted);line-height:1.7}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.cert-card{background:var(--glass);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.25rem;backdrop-filter:blur(10px);transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden}
+.cert-card::after{content:'✓ Verified';position:absolute;bottom:-2rem;right:0.75rem;font-size:0.6rem;color:var(--teal-light);letter-spacing:0.1em;text-transform:uppercase;transition:bottom 0.3s}
+.cert-card:hover{border-color:rgba(129,140,248,0.35);transform:translateY(-4px);box-shadow:0 14px 35px rgba(79,70,229,0.18)}
+.cert-card:hover::after{bottom:0.6rem}
+.cert-issuer{font-size:0.62rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal-light);margin-bottom:0.35rem}
+.cert-name{font-size:0.82rem;font-weight:500;line-height:1.3;margin-bottom:0.4rem}
+.cert-date{font-size:0.68rem;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:transparent}
+.contact-wrap{max-width:600px;margin:0 auto;text-align:center;padding:7rem 2rem}
+.contact-globe{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--teal));margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 0 60px rgba(79,70,229,0.4);animation:floatGlobe 3s ease-in-out infinite;cursor:pointer;transition:transform 0.3s}
+.contact-globe:hover{transform:scale(1.08)}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.contact-link{display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;border-radius:100px;border:0.5px solid var(--glass-border);color:var(--muted);font-size:0.82rem;text-decoration:none;background:var(--glass);backdrop-filter:blur(10px);transition:all 0.25s}
+.contact-link:hover{border-color:var(--indigo-light);color:var(--text);transform:translateY(-3px);box-shadow:0 8px 20px rgba(79,70,229,0.2)}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;font-size:0.7rem;color:var(--muted);border-top:0.5px solid var(--glass-border);position:relative;z-index:1}
+footer a{color:var(--indigo-light);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:2rem;right:2rem;z-index:300;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--teal));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 20px rgba(79,70,229,0.4);opacity:0;transform:translateY(10px);transition:all 0.3s}
+.back-top.show{opacity:1;transform:translateY(0)}
+.back-top:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(79,70,229,0.6)}
+
+/* SECTION DIVIDER */
+.divider{position:relative;z-index:1;height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),transparent);margin:0 3rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes floatGlobe{0%,100%{box-shadow:0 0 40px rgba(79,70,229,0.4)}50%{box-shadow:0 0 80px rgba(79,70,229,0.7),0 0 30px rgba(13,148,136,0.5)}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+@keyframes ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:0.6}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
+
+/* SECTION REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){nav{padding:1rem 1.25rem}nav.scrolled{padding:0.6rem 1.25rem}.nav-links{display:none}.section-wrap{padding:4rem 1.25rem}.skills-layout{grid-template-columns:1fr}.contact-wrap{padding:4rem 1.25rem}}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- SKILL TOOLTIP -->
+<div class="skill-tooltip" id="skillTooltip"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollTo(0,0)">Ayushi S.</div>
+  <div class="nav-links">
+    <a href="#skills" onclick="smoothNav(event,'skills')">Skills</a>
+    <a href="#projects" onclick="smoothNav(event,'projects')">Projects</a>
+    <a href="#journey" onclick="smoothNav(event,'journey')">Journey</a>
+    <a href="#contact" onclick="smoothNav(event,'contact')">Contact</a>
+  </div>
+  <a href="mailto:aishashrivastava018@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow"><span class="pulse-dot"></span>Available for remote opportunities</div>
+  <h1 class="hero-name">Ayushi Shrivastava</h1>
+  <p class="hero-title">Associate Project Manager &nbsp;·&nbsp; PMO Analyst &nbsp;·&nbsp; Operations Specialist</p>
+  <div class="hero-tags">
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Jira</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Asana</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Trello</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">ClickUp</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Power BI</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Agile · Scrum</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Excel Dashboards</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">Zapier</span>
+    <span class="hero-tag" onclick="smoothNav(null,'skills')">MBA · Analytics</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:aishashrivastava018@gmail.com" class="btn-primary">✉ Get in touch</a>
+    <a href="https://linkedin.com/in/ayushii-shrivastavaa" class="btn-ghost" target="_blank" rel="noopener">💼 LinkedIn ↗</a>
+    <a href="#projects" onclick="smoothNav(event,'projects')" class="btn-ghost">View Projects ↓</a>
+  </div>
+  <div class="hero-card" id="heroCard">
+    <div class="hero-card-inner" id="heroCardInner">
+      <div class="card-stat-grid">
+        <div class="card-stat" onclick="smoothNav(null,'projects')" style="cursor:pointer">
+          <div class="card-stat-num" id="cnt1">0</div>
+          <div class="card-stat-label">Projects<br>Delivered</div>
+        </div>
+        <div class="card-stat" onclick="smoothNav(null,'skills')" style="cursor:pointer">
+          <div class="card-stat-num" id="cnt2">0</div>
+          <div class="card-stat-label">PM Tools<br>Proficient</div>
+        </div>
+        <div class="card-stat" onclick="smoothNav(null,'journey')" style="cursor:pointer">
+          <div class="card-stat-num" id="cnt3">0</div>
+          <div class="card-stat-label">Certs &<br>Courses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="section-eyebrow">Expertise</div>
+        <h2 class="section-title">Skills that <span>drive results</span></h2>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.8;margin-bottom:2rem">Hover any skill bar for details. Click the orbit tools to learn more.</p>
+        <div class="skills-list" id="skillBars">
+          <div class="skill-bar-item" data-tip="Used in 4 projects. Jira sprints, Asana task boards, Trello Kanban — daily workflow tool.">
+            <div class="skill-bar-top"><span class="skill-bar-name">Project Coordination</span><span class="skill-bar-pct">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="88"></div></div>
+          </div>
+          <div class="skill-bar-item" data-tip="Jira fundamentals, sprint planning, backlog management. Asana for task assignment. Trello boards.">
+            <div class="skill-bar-top"><span class="skill-bar-name">Jira · Asana · Trello</span><span class="skill-bar-pct">82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="82"></div></div>
+          </div>
+          <div class="skill-bar-item" data-tip="VLOOKUP, Pivot Tables, Conditional Formatting, Charts. Built a 20+ task dashboard with auto-flagging.">
+            <div class="skill-bar-top"><span class="skill-bar-name">Excel & Dashboards</span><span class="skill-bar-pct">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
+          </div>
+          <div class="skill-bar-item" data-tip="Sprint planning, daily standups, backlog grooming, retrospectives. Applied across 4 simulated sprints.">
+            <div class="skill-bar-top"><span class="skill-bar-name">Agile / Scrum</span><span class="skill-bar-pct">78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="78"></div></div>
+          </div>
+          <div class="skill-bar-item" data-tip="Currently learning via Microsoft Learn. Built 2 dashboards. Adding to portfolio actively.">
+            <div class="skill-bar-top"><span class="skill-bar-name">Power BI & Tableau</span><span class="skill-bar-pct">65%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="65"></div></div>
+          </div>
+          <div class="skill-bar-item" data-tip="Zapier workflow automation, Make.com basics. Built form→Trello, Gmail→Slack automations.">
+            <div class="skill-bar-top"><span class="skill-bar-name">Workflow Automation</span><span class="skill-bar-pct">60%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="60"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="orbit-wrap" id="orbitWrap">
+          <div class="orbit-center" onclick="smoothNav(null,'skills')">PM<br>HUB</div>
+          <div class="orbit-ring orbit-ring-1">
+            <div class="orbit-dot" style="top:0;left:50%" data-tip="Jira: Sprint tracking, backlog, reporting. Free cert at university.atlassian.com">Jira</div>
+            <div class="orbit-dot" style="bottom:0;left:50%" data-tip="Asana: Task assignment, timelines, project views. Used in 2 projects.">Asana</div>
+          </div>
+          <div class="orbit-ring orbit-ring-2">
+            <div class="orbit-dot" style="top:0;left:50%" data-tip="Excel: VLOOKUP, Pivots, Dashboards. Core daily tool.">Excel</div>
+            <div class="orbit-dot" style="top:50%;right:0" data-tip="Trello: Kanban boards. Used in PM simulation project.">Trello</div>
+            <div class="orbit-dot" style="bottom:0;left:50%" data-tip="ClickUp: Task management, goals, time tracking.">ClickUp</div>
+            <div class="orbit-dot" style="top:50%;left:0" data-tip="Notion: Wiki building, databases, project docs.">Notion</div>
+          </div>
+          <div class="orbit-ring orbit-ring-3">
+            <div class="orbit-dot" style="top:0;left:50%" data-tip="Power BI: Dashboards, DAX basics. Currently learning.">Power BI</div>
+            <div class="orbit-dot" style="top:25%;right:0" data-tip="Miro: Used for AI workflow design project. Mind maps & flowcharts.">Miro</div>
+            <div class="orbit-dot" style="bottom:25%;right:0" data-tip="Zapier: Workflow automation between apps. Free university available.">Zapier</div>
+            <div class="orbit-dot" style="bottom:0;left:50%" data-tip="Tableau: Data visualisation. Familiar with basic dashboards.">Tableau</div>
+            <div class="orbit-dot" style="bottom:25%;left:0" data-tip="Monday.com: Project timeline views, team boards.">Monday</div>
+            <div class="orbit-dot" style="top:25%;left:0" data-tip="Airtable: Database-style project tracking.">Airtable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">Portfolio</div>
+      <h2 class="section-title">Featured <span>projects</span></h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem">Click any project card to see full details ↓</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal" onclick="openModal('p1')">
+        <div class="project-card-click-hint">click to expand</div>
+        <div class="project-icon">📊</div>
+        <div class="project-label">March 2026</div>
+        <div class="project-title">Project Tracking Dashboard — Excel</div>
+        <div class="project-desc">Built a fully functional Excel dashboard to monitor 20+ tasks across 3 project phases, tracking status, deadlines, and completion rate.</div>
+        <div class="project-tags"><span class="project-tag">Excel</span><span class="project-tag">VLOOKUP</span><span class="project-tag">Pivot Charts</span><span class="project-tag">KPI</span></div>
+        <div class="project-result">⚡ ~40% reduction in manual review time</div>
+      </div>
+      <div class="project-card reveal" onclick="openModal('p2')">
+        <div class="project-card-click-hint">click to expand</div>
+        <div class="project-icon">🤖</div>
+        <div class="project-label">December 2025</div>
+        <div class="project-title">AI-Assisted Workflow Design</div>
+        <div class="project-desc">Designed end-to-end AI-assisted workflows in Miro, mapping automation logic across 5 business process stages with triggers and decision trees.</div>
+        <div class="project-tags"><span class="project-tag">Miro</span><span class="project-tag">AI Workflows</span><span class="project-tag">Automation</span></div>
+        <div class="project-result">⚡ 5 automation stages mapped with zero ambiguity</div>
+      </div>
+      <div class="project-card reveal" onclick="openModal('p3')">
+        <div class="project-card-click-hint">click to expand</div>
+        <div class="project-icon">📣</div>
+        <div class="project-label">May 2025</div>
+        <div class="project-title">Marketing Campaign Coordination</div>
+        <div class="project-desc">Coordinated a 3-phase mock marketing campaign across a 4-member team with a 6-week timeline and 15+ tracked deliverables.</div>
+        <div class="project-tags"><span class="project-tag">Campaign PM</span><span class="project-tag">Excel</span><span class="project-tag">Stakeholder Mgmt</span></div>
+        <div class="project-result">⚡ Zero missed deadlines across 6-week lifecycle</div>
+      </div>
+      <div class="project-card reveal" onclick="openModal('p4')">
+        <div class="project-card-click-hint">click to expand</div>
+        <div class="project-icon">🗂️</div>
+        <div class="project-label">February 2025</div>
+        <div class="project-title">PM Simulation — Trello & Asana</div>
+        <div class="project-desc">Designed and managed a complete project workflow for a simulated 5-person team across 4 sprints with priority levels and status columns.</div>
+        <div class="project-tags"><span class="project-tag">Trello</span><span class="project-tag">Asana</span><span class="project-tag">Agile</span><span class="project-tag">Sprints</span></div>
+        <div class="project-result">⚡ 100% on-time delivery across all 4 sprints</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem">
+      <div class="reveal">
+        <div class="section-eyebrow">Timeline</div>
+        <h2 class="section-title" style="margin-bottom:2.5rem">My <span>journey</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2024 – Present</div>
+            <div class="timeline-title">MBA — Business Analytics & Marketing</div>
+            <div class="timeline-body">Devi Ahilya University, Indore. Specializing in data-driven decision making, project management, and marketing strategy.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">March 2026</div>
+            <div class="timeline-title" onclick="openModal('p1')" style="color:var(--indigo-light)">Excel Project Tracking Dashboard →</div>
+            <div class="timeline-body">Built production-ready dashboard with automated KPI tracking, VLOOKUP formulas, and visual progress reports for stakeholders.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Dec 2025</div>
+            <div class="timeline-title" onclick="openModal('p2')" style="color:var(--indigo-light)">AI Workflow Design Project →</div>
+            <div class="timeline-body">Designed automation logic in Miro — first foray into AI-assisted project coordination across 5 business process stages.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Aug 2025</div>
+            <div class="timeline-title">3 Certifications Earned</div>
+            <div class="timeline-body">Business Analysis (Simplilearn), Data Analyst (OneRoadmap), Master Data Management (TCS iON — Tata Consultancy Services).</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2017 – 2020</div>
+            <div class="timeline-title">BBA — Business Administration</div>
+            <div class="timeline-body">SICA College, Devi Ahilya University. Foundation in business management, organizational behavior, and communication.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-eyebrow">Credentials</div>
+        <h2 class="section-title" style="margin-bottom:2rem">Certifications</h2>
+        <div class="certs-grid">
+          <div class="cert-card">
+            <div class="cert-issuer">TCS iON — Tata Consultancy</div>
+            <div class="cert-name">Master Data Management</div>
+            <div class="cert-date">Jul 2025</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-issuer">Simplilearn SkillUp</div>
+            <div class="cert-name">Business Analysis Basics</div>
+            <div class="cert-date">Aug 2025</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-issuer">OneRoadmap</div>
+            <div class="cert-name">Data Analyst Certification</div>
+            <div class="cert-date">Aug 2025</div>
+          </div>
+          <div class="cert-card" style="border-color:rgba(129,140,248,0.35);background:rgba(79,70,229,0.07)">
+            <div class="cert-issuer" style="color:var(--indigo-light)">Atlassian University</div>
+            <div class="cert-name">Jira Fundamentals Badge</div>
+            <div class="cert-date" style="color:var(--indigo-light)">In progress ✦</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;padding:1.5rem;border-radius:16px;background:linear-gradient(135deg,rgba(79,70,229,0.1),rgba(13,148,136,0.08));border:0.5px solid var(--glass-border)">
+          <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal-light);margin-bottom:1rem">Currently learning</div>
+          <div style="display:flex;flex-direction:column;gap:0.7rem">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem"><span>Power BI — Microsoft Learn</span><span style="color:var(--teal-light)">40%</span></div>
+              <div style="height:3px;background:var(--glass-border);border-radius:100px;overflow:hidden"><div style="width:40%;height:100%;background:linear-gradient(90deg,var(--indigo),var(--teal));border-radius:100px"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem"><span>SQL — SQLZoo.net</span><span style="color:var(--teal-light)">25%</span></div>
+              <div style="height:3px;background:var(--glass-border);border-radius:100px;overflow:hidden"><div style="width:25%;height:100%;background:linear-gradient(90deg,var(--indigo),var(--teal));border-radius:100px"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-globe" onclick="smoothNav(null,'contact')">🌏</div>
+    <div class="section-eyebrow" style="text-align:center">Available remotely · Indore, India</div>
+    <h2 class="section-title" style="text-align:center">Let's work <span>together</span></h2>
+    <p style="font-size:0.84rem;color:var(--muted);line-height:1.8;margin-top:1rem">Open to remote Project Coordinator, PMO Analyst, and Operations roles with Indian and international teams. Ready to contribute from day one.</p>
+    <div class="contact-links">
+      <a href="mailto:aishashrivastava018@gmail.com" class="contact-link">✉️ aishashrivastava018@gmail.com</a>
+      <a href="https://linkedin.com/in/ayushii-shrivastavaa" class="contact-link" target="_blank" rel="noopener">💼 linkedin.com/in/ayushii-shrivastavaa</a>
+      <a href="tel:+919111880009" class="contact-link">📞 +91-9111880009</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Ayushi Shrivastava &nbsp;·&nbsp; Indore, MP, India &nbsp;·&nbsp; Open to remote work worldwide<br>
+  <span style="margin-top:0.4rem;display:inline-block">
+    <a href="mailto:aishashrivastava018@gmail.com">Email</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/ayushii-shrivastavaa" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="tel:+919111880009">Phone</a>
+  </span>
+</footer>
+
+<button class="back-top" id="backTop" onclick="scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+/* ─── SMOOTH NAV ─── */
+function smoothNav(e, id) {
+  if (e) e.preventDefault();
+  const el = document.getElementById(id);
+  if (!el) return;
+  const offset = 80;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+/* ─── NAV ACTIVE STATE + SCROLL ─── */
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('backTop');
+const sections = ['hero','skills','projects','journey','contact'];
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 60) { navbar.classList.add('scrolled'); backTop.classList.add('show'); }
+  else { navbar.classList.remove('scrolled'); backTop.classList.remove('show'); }
+  // active nav link
+  let current = 'hero';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 120) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+/* ─── CANVAS PARTICLES ─── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(true) }
+  reset(init) {
+    this.x = Math.random() * W;
+    this.y = init ? Math.random() * H : (Math.random() > 0.5 ? -10 : H + 10);
+    this.vx = (Math.random() - 0.5) * 0.35;
+    this.vy = (Math.random() - 0.5) * 0.35;
+    this.r = Math.random() * 1.6 + 0.3;
+    this.a = Math.random() * 0.45 + 0.08;
+    this.hue = Math.random() > 0.5 ? 246 : 174;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < -20 || this.x > W + 20 || this.y < -20 || this.y > H + 20) this.reset(false);
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${this.hue},70%,65%,${this.a})`;
+    ctx.fill();
+  }
+}
+
+const particles = Array.from({ length: 130 }, () => new Particle());
+let mouse = { x: W / 2, y: H / 2 };
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    const dx = particles[i].x - mouse.x, dy = particles[i].y - mouse.y;
+    const md = Math.sqrt(dx*dx + dy*dy);
+    if (md < 160) {
+      ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(mouse.x, mouse.y);
+      ctx.strokeStyle = `rgba(94,234,212,${0.13*(1-md/160)})`; ctx.lineWidth = 0.5; ctx.stroke();
+    }
+    for (let j = i+1; j < particles.length; j++) {
+      const dx2 = particles[i].x - particles[j].x, dy2 = particles[i].y - particles[j].y;
+      const d = Math.sqrt(dx2*dx2 + dy2*dy2);
+      if (d < 90) {
+        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(79,70,229,${0.09*(1-d/90)})`; ctx.lineWidth = 0.5; ctx.stroke();
+      }
+    }
+  }
+}
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ─── HERO CARD 3D TILT ─── */
+const heroCard = document.getElementById('heroCard');
+const heroInner = document.getElementById('heroCardInner');
+if (heroCard) {
+  heroCard.addEventListener('mousemove', e => {
+    const r = heroCard.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) / 14;
+    const y = (e.clientY - r.top - r.height/2) / 14;
+    heroInner.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+  heroCard.addEventListener('mouseleave', () => { heroInner.style.transform = ''; });
+}
+
+/* ─── PROJECT CARD 3D TILT ─── */
+document.querySelectorAll('.project-card').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) / 22;
+    const y = (e.clientY - r.top - r.height/2) / 22;
+    c.style.transform = `translateY(-8px) rotateX(${-y}deg) rotateY(${x}deg)`;
+  });
+  c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+});
+
+/* ─── FLOATING HERO CARD ─── */
+let ft = 0, floatActive = true;
+const floatEl = document.getElementById('heroCard');
+function floatLoop() {
+  if (!floatEl) return;
+  ft += 0.012;
+  if (floatActive) floatEl.style.marginTop = `${4 + Math.sin(ft)*8}rem`;
+  requestAnimationFrame(floatLoop);
+}
+floatEl?.addEventListener('mouseenter', () => floatActive = false);
+floatEl?.addEventListener('mouseleave', () => floatActive = true);
+floatLoop();
+
+/* ─── COUNTER ANIMATION ─── */
+function animCount(el, target, suffix='') {
+  let v = 0;
+  const step = () => {
+    v = Math.min(v + Math.ceil(target/36), target);
+    el.textContent = v + suffix;
+    if (v < target) requestAnimationFrame(step);
+  };
+  step();
+}
+setTimeout(() => {
+  animCount(document.getElementById('cnt1'), 4);
+  animCount(document.getElementById('cnt2'), 10, '+');
+  animCount(document.getElementById('cnt3'), 3, '+');
+}, 1500);
+
+/* ─── SKILL TOOLTIP ─── */
+const tooltip = document.getElementById('skillTooltip');
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mouseenter', e => {
+    tooltip.textContent = el.dataset.tip;
+    tooltip.style.opacity = '1';
+  });
+  el.addEventListener('mousemove', e => {
+    tooltip.style.left = (e.clientX + 14) + 'px';
+    tooltip.style.top = (e.clientY - 10) + 'px';
+  });
+  el.addEventListener('mouseleave', () => { tooltip.style.opacity = '0'; });
+});
+
+/* ─── SCROLL REVEAL ─── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.id === 'skillBars') {
+        setTimeout(() => {
+          document.querySelectorAll('.skill-bar-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+        }, 200);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .timeline-item').forEach(el => revealObs.observe(el));
+const sb = document.getElementById('skillBars');
+if (sb) revealObs.observe(sb);
+
+/* ─── PROJECT MODAL DATA ─── */
+const modalData = {
+  p1: {
+    icon:'📊', date:'March 2026',
+    title:'Project Tracking Dashboard — Excel',
+    body:`Built a fully functional Excel dashboard to monitor 20+ tasks across 3 project phases: Planning, Execution, and Review. The dashboard used VLOOKUP formulas to auto-populate task owners, conditional formatting to flag overdue tasks in red, and pivot charts to visualize completion percentages per phase. Delivered weekly status reports to simulated stakeholders using the dashboard's outputs.`,
+    result:'Reduced manual review time by ~40% through automated conditional formatting and auto-flagging. Delivered clear visual reports every week.',
+    tools:['Microsoft Excel','VLOOKUP','Pivot Tables','Conditional Formatting','KPI Tracking','Status Reporting','Stakeholder Communication']
+  },
+  p2: {
+    icon:'🤖', date:'December 2025',
+    title:'AI-Assisted Workflow Design & Project Coordination',
+    body:`Designed and structured end-to-end AI-assisted workflows using Miro. Mapped automation logic across 5 business process stages with defined triggers, decision trees, and human handoff points. Coordinated between business requirements and technical execution, producing structured documentation including roles, timelines, and escalation paths. This was the first project involving AI tool integration in a workflow context.`,
+    result:'All 5 automation stages documented with zero ambiguity in handoffs. Created a reusable workflow template framework.',
+    tools:['Miro','AI Workflow Design','Process Mapping','Documentation','Automation Logic','Business Analysis'],
+    link:'https://miro.com'
+  },
+  p3: {
+    icon:'📣', date:'May 2025',
+    title:'Marketing Campaign Coordination Project',
+    body:`Coordinated a full mock marketing campaign across a 4-member team over 6 weeks. The project was divided into 3 phases: Planning (weeks 1-2), Execution (weeks 3-5), and Reporting (week 6). Tracked 15+ campaign deliverables in an Excel workbook, monitored weekly KPIs including reach, engagement, and conversion targets, and produced a final performance report comparing results against targets. Held weekly alignment meetings with team members to review status and resolve blockers.`,
+    result:'Zero missed deadlines across the full 6-week project lifecycle. Final report showed all KPIs tracked and documented clearly.',
+    tools:['Excel','Campaign Planning','KPI Tracking','Stakeholder Management','Status Reporting','Timeline Management','Team Coordination']
+  },
+  p4: {
+    icon:'🗂️', date:'February 2025',
+    title:'Project Management Simulation — Trello & Asana',
+    body:`Designed and managed a complete project workflow simulation for a 5-person team across 4 Agile sprints using both Trello and Asana. Created task boards with three priority levels (High / Medium / Low), assigned owners and deadlines to every task, and maintained status columns (To Do → In Progress → Review → Done). Ran daily board updates and escalated blockers within 24 hours to keep sprints on track. This was the first hands-on application of Agile methodology in a structured setting.`,
+    result:'100% on-time task delivery across all 4 sprints. All blockers resolved within 24 hours of identification.',
+    tools:['Trello','Asana','Agile Methodology','Scrum','Sprint Planning','Backlog Management','Risk Tracking']
+  }
+};
+
+function openModal(id) {
+  const d = modalData[id];
+  if (!d) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-icon">${d.icon}</div>
+    <div class="modal-date">${d.date}</div>
+    <h2 class="modal-title">${d.title}</h2>
+    <p class="modal-body">${d.body}</p>
+    <div class="modal-result">⚡ ${d.result}</div>
+    <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.6rem">Tools used</div>
+    <div class="modal-tools">${d.tools.map(t=>`<span class="modal-tool">${t}</span>`).join('')}</div>
+    ${d.link ? `<div style="margin-top:1.25rem"><a href="${d.link}" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--indigo-light);text-decoration:none">View project board ↗</a></div>` : ''}
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ─── RIPPLE ON CLICK ─── */
+document.addEventListener('click', e => {
+  const ripple = document.createElement('div');
+  ripple.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:20px;height:20px;border-radius:50%;background:rgba(129,140,248,0.3);pointer-events:none;z-index:9999;animation:ripple 0.6s ease-out forwards;transform:translate(-50%,-50%) scale(0)`;
+  document.body.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+});
+
+/* Add ripple keyframe dynamically */
+const style = document.createElement('style');
+style.textContent = `@keyframes ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:0.7}100%{transform:translate(-50%,-50%) scale(5);opacity:0}}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
